@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odontologia Vite — Proposta Comercial</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,300;1,400&family=Barlow+Condensed:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #16a86a;
+    --black: #0a0a0a;
+    --white: #fbfff9;
+    --gray: #111713;
+    --muted: #66736a;
+    --font-display: 'Bebas Neue', sans-serif;
+    --font-cond: 'Barlow Condensed', sans-serif;
+    --font-body: 'Barlow', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom Cursor */
+  .cursor {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    transform: translate(-50%, -50%);
+  }
+  .cursor-follower {
+    position: fixed;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--red);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.35s ease, width 0.3s, height 0.3s;
+    transform: translate(-50%, -50%);
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 48px;
+    mix-blend-mode: difference;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-tag {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--white);
+    opacity: 0.6;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-display);
+    font-size: clamp(180px, 28vw, 420px);
+    color: rgba(22,168,106,0.14);
+    white-space: nowrap;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    user-select: none;
+  }
+  .hero-label {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.6;
+    margin-bottom: 20px;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+    animation-delay: 0.2s;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 13vw, 200px);
+    line-height: 0.9;
+    color: var(--black);
+    letter-spacing: -0.01em;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+    animation-delay: 0.4s;
+  }
+  .hero-sub {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 32px;
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+    animation-delay: 0.7s;
+  }
+  .hero-sub p {
+    font-family: var(--font-cond);
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    color: var(--black);
+    max-width: 520px;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+  .hero-sub p strong {
+    font-weight: 700;
+  }
+  .hero-scroll {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--black);
+    opacity: 0.5;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+  .hero-line {
+    position: absolute;
+    bottom: 0;
+    left: 0; right: 0;
+    height: 3px;
+    background: var(--black);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 120px 48px;
+    position: relative;
+  }
+  .section-label {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-label::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--red);
+  }
+
+  /* SOBRE */
+  .sobre {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .sobre h2 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    color: var(--white);
+  }
+  .sobre h2 em {
+    color: var(--red);
+    font-style: normal;
+  }
+  .sobre-text p {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(245,245,240,0.7);
+    margin-bottom: 20px;
+  }
+  .sobre-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-top: 40px;
+  }
+  .stat {
+    background: var(--gray);
+    padding: 28px 24px;
+    border-left: 3px solid var(--red);
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: var(--font-cond);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* OBJETIVO */
+  .objetivo {
+    background: var(--red);
+    overflow: hidden;
+  }
+  .objetivo-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .objetivo h2 {
+    font-family: var(--font-display);
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.88;
+    color: var(--black);
+    letter-spacing: -0.01em;
+  }
+  .objetivo-content p {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(0,0,0,0.75);
+    margin-bottom: 20px;
+  }
+  .objetivo-items {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .obj-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(0,0,0,0.15);
+  }
+  .obj-num {
+    font-family: var(--font-display);
+    font-size: 40px;
+    color: rgba(0,0,0,0.2);
+    width: 50px;
+    flex-shrink: 0;
+  }
+  .obj-text {
+    font-family: var(--font-cond);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+
+  /* SERVIÇOS */
+  .servicos {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .servicos h2 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 100px);
+    line-height: 0.9;
+    margin-bottom: 64px;
+    color: var(--white);
+  }
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .servico-card {
+    background: var(--gray);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s ease;
+    cursor: none;
+  }
+  .servico-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .servico-card:hover::before { transform: scaleX(1); }
+  .servico-card:hover { background: #222; }
+  .servico-num {
+    font-family: var(--font-display);
+    font-size: 64px;
+    color: rgba(255,255,255,0.06);
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+  .servico-icon {
+    width: 32px;
+    height: 2px;
+    background: var(--red);
+    margin-bottom: 20px;
+  }
+  .servico-title {
+    font-family: var(--font-display);
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .servico-desc {
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(245,245,240,0.5);
+  }
+
+  /* ENTREGA */
+  .entrega {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .entrega-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .entrega h2 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 100px);
+    line-height: 0.9;
+    color: var(--white);
+  }
+  .entrega h2 em {
+    color: var(--red);
+    font-style: normal;
+  }
+  .entrega-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .entrega-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 20px;
+    align-items: start;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .entrega-bullet {
+    width: 8px;
+    height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+  .entrega-text strong {
+    display: block;
+    font-family: var(--font-cond);
+    font-size: 18px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .entrega-text span {
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(245,245,240,0.5);
+    line-height: 1.6;
+  }
+
+  /* DIFERENCIAL */
+  .diferencial {
+    background: var(--gray);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+    position: relative;
+  }
+  .dif-bg {
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-display);
+    font-size: 28vw;
+    color: rgba(255,255,255,0.02);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .diferencial-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    position: relative;
+  }
+  .diferencial h2 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.9;
+    color: var(--white);
+  }
+  .diferencial h2 em {
+    color: var(--red);
+    font-style: normal;
+  }
+  .dif-points {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .dif-point {
+    display: flex;
+    gap: 24px;
+  }
+  .dif-arrow {
+    font-family: var(--font-display);
+    font-size: 20px;
+    color: var(--red);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .dif-content strong {
+    display: block;
+    font-family: var(--font-cond);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+  .dif-content p {
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,245,240,0.55);
+    line-height: 1.65;
+  }
+
+  /* CONCORRENCIA */
+  .concorrencia {
+    background: var(--white);
+    color: var(--black);
+    overflow: hidden;
+  }
+  .concorrencia-inner {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 72px;
+    align-items: start;
+  }
+  .concorrencia h2 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 108px);
+    line-height: 0.9;
+    color: var(--black);
+    margin-bottom: 28px;
+  }
+  .concorrencia h2 em {
+    color: var(--red);
+    font-style: normal;
+  }
+  .concorrencia-text p {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(0,0,0,0.68);
+    margin-bottom: 20px;
+    max-width: 520px;
+  }
+  .concorrencia-points {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+  }
+  .concorrencia-point {
+    border-left: 3px solid var(--red);
+    padding: 16px 0 16px 20px;
+    font-family: var(--font-cond);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  .profile-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .profile-shot {
+    background: var(--black);
+    padding: 12px;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .profile-shot::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .profile-shot:hover::before {
+    transform: scaleX(1);
+  }
+  .profile-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: saturate(0.94);
+  }
+  .profile-caption {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 14px;
+    font-family: var(--font-cond);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    line-height: 1.35;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .profile-caption span {
+    color: var(--red);
+    white-space: nowrap;
+  }
+
+  /* INVESTIMENTO */
+  .investimento {
+    background: var(--red);
+    overflow: hidden;
+  }
+  .inv-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .investimento h2 {
+    font-family: var(--font-display);
+    font-size: clamp(56px, 8vw, 110px);
+    line-height: 0.9;
+    color: var(--black);
+  }
+  .inv-price-block {
+    background: var(--black);
+    padding: 56px 48px;
+    position: relative;
+  }
+  .inv-tag {
+    font-family: var(--font-cond);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 20px;
+  }
+  .inv-price {
+    font-family: var(--font-display);
+    font-size: clamp(64px, 9vw, 120px);
+    color: var(--white);
+    line-height: 0.9;
+  }
+  .inv-period {
+    font-family: var(--font-cond);
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(245,245,240,0.5);
+    margin-top: 8px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .inv-divider {
+    width: 40px;
+    height: 2px;
+    background: var(--red);
+    margin: 28px 0;
+  }
+  .inv-items {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .inv-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+    font-weight: 300;
+    color: rgba(245,245,240,0.7);
+  }
+  .inv-item::before {
+    content: '→';
+    color: var(--red);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .inv-cta {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 18px 48px;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--font-cond);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: none;
+    transition: background 0.25s ease, transform 0.2s ease;
+  }
+  .inv-cta:hover {
+    background: #0d7f4d;
+    transform: translateX(4px);
+  }
+  .inv-note {
+    font-size: 12px;
+    font-weight: 300;
+    color: rgba(245,245,240,0.4);
+    margin-top: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  /* GARANTIA */
+  .garantia {
+    background: var(--black);
+    border-top: 4px solid var(--red);
+    position: relative;
+    overflow: hidden;
+  }
+  .garantia::before {
+    content: 'VITE';
+    position: absolute;
+    bottom: -40px;
+    right: -20px;
+    font-family: var(--font-display);
+    font-size: 20vw;
+    color: rgba(22,168,106,0.08);
+    pointer-events: none;
+    user-select: none;
+    line-height: 1;
+  }
+  .garantia-inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .garantia-badge {
+    width: 160px;
+    height: 160px;
+    border: 3px solid var(--red);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .garantia-badge::before {
+    content: '';
+    position: absolute;
+    inset: -10px;
+    border: 1px solid rgba(22,168,106,0.24);
+    border-radius: 50%;
+  }
+  .badge-label {
+    font-family: var(--font-cond);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--red);
+    text-align: center;
+    line-height: 1.4;
+  }
+  .badge-icon {
+    font-size: 28px;
+    margin: 4px 0;
+    color: var(--red);
+  }
+  .garantia-title {
+    font-family: var(--font-display);
+    font-size: clamp(40px, 5vw, 72px);
+    line-height: 0.9;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+  .garantia-text {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(245,245,240,0.75);
+    max-width: 680px;
+    border-left: 3px solid var(--red);
+    padding-left: 28px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-logo {
+    font-family: var(--font-display);
+    font-size: 32px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+  .footer-logo span {
+    color: var(--red);
+  }
+  .footer-info {
+    text-align: right;
+  }
+  .footer-info p {
+    font-family: var(--font-cond);
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+  .reveal-delay-4 { transition-delay: 0.6s; }
+  .reveal-delay-5 { transition-delay: 0.75s; }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--black); }
+  ::-webkit-scrollbar-thumb { background: var(--red); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-tag { display: none; }
+    section { padding: 80px 24px; }
+    .hero { padding: 24px; }
+    .hero h1 { font-size: clamp(52px, 17vw, 88px); }
+    .hero-bg-text { font-size: clamp(120px, 35vw, 180px); }
+    .hero-sub { gap: 28px; }
+    .sobre-grid, .objetivo-inner, .entrega-grid, .diferencial-inner,
+    .concorrencia-inner, .inv-inner, .garantia-inner { grid-template-columns: 1fr; gap: 48px; }
+    .servicos-grid { grid-template-columns: 1fr; }
+    .profile-compare { grid-template-columns: 1fr; }
+    .sobre-stats { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 24px; text-align: center; }
+    .footer-info { text-align: center; }
+    body { cursor: auto; }
+    .cursor, .cursor-follower { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursor-follower"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">NEXT CO.</a>
+  <span class="nav-tag">Odontologia Vite — 2026</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-text">VITE.</div>
+  <p class="hero-label">Diagnóstico de presença digital</p>
+  <h1>ODONTOLOGIA<br>VITE.</h1>
+  <div class="hero-sub">
+    <p>Uma leitura estratégica dos pontos que hoje podem travar a chegada de pacientes mais qualificados.<br>
+    <strong>Confiança. Autoridade. Conversão.</strong><br>
+    O perfil precisa vender segurança antes de vender tratamento.</p>
+    <span class="hero-scroll">Scroll</span>
+  </div>
+  <div class="hero-line"></div>
+</section>
+
+<!-- SOBRE -->
+<section class="sobre">
+  <div class="section-label reveal">Leitura inicial</div>
+  <div class="sobre-grid">
+    <div>
+      <h2 class="reveal">O PERFIL<br><em>HOJE.</em></h2>
+      <div class="sobre-stats reveal reveal-delay-1">
+        <div class="stat">
+          <div class="stat-num">01</div>
+          <div class="stat-label">Identidade instável</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">02</div>
+          <div class="stat-label">Conteúdo genérico</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">03</div>
+          <div class="stat-label">Reels sem clareza</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">04</div>
+          <div class="stat-label">Autoridade frágil</div>
+        </div>
+      </div>
+    </div>
+    <div class="sobre-text reveal reveal-delay-2">
+      <p>O perfil da Odontologia Vite já possui sinais importantes de prova visual, bastidores e rotina clínica. O problema é que esses sinais aparecem sem uma estrutura forte o suficiente para conduzir o visitante até a decisão de agendar.</p>
+      <p>Na odontologia, o paciente não escolhe apenas preço ou procedimento. Ele escolhe confiança. Quando o feed parece visualmente irregular, a percepção de cuidado, organização e segurança clínica também é afetada.</p>
+      <p>A proposta é transformar o perfil em uma vitrine mais limpa, profissional e estratégica: menos conteúdo de preenchimento, mais autoridade, mais clareza e mais intenção em cada peça publicada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OBJETIVO -->
+<section class="objetivo">
+  <div class="section-label reveal" style="color: rgba(0,0,0,0.5);">Objetivo do projeto</div>
+  <div class="objetivo-inner">
+    <h2 class="reveal">O QUE<br>PRECISA<br>MUDAR.</h2>
+    <div class="objetivo-content reveal reveal-delay-2">
+      <p>O objetivo é corrigir os pontos que hoje enfraquecem a percepção de valor da clínica e podem afastar pacientes qualificados antes mesmo do primeiro contato no WhatsApp.</p>
+      <div class="objetivo-items">
+        <div class="obj-item">
+          <span class="obj-num">01</span>
+          <span class="obj-text">Padronizar identidade visual, cores, fontes e capas</span>
+        </div>
+        <div class="obj-item">
+          <span class="obj-num">02</span>
+          <span class="obj-text">Substituir posts genéricos por conteúdo que gera confiança</span>
+        </div>
+        <div class="obj-item">
+          <span class="obj-num">03</span>
+          <span class="obj-text">Humanizar resultados sem perder padrão de clínica premium</span>
+        </div>
+        <div class="obj-item">
+          <span class="obj-num">04</span>
+          <span class="obj-text">Aumentar retenção, cliques e conversas com leads certos</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section class="servicos">
+  <div class="section-label reveal">Erros encontrados</div>
+  <h2 class="reveal">PONTOS QUE<br>ATRAPALHAM.</h2>
+  <div class="servicos-grid">
+    <div class="servico-card reveal">
+      <div class="servico-num">01</div>
+      <div class="servico-icon"></div>
+      <div class="servico-title">FEED SEM PADRÃO</div>
+      <p class="servico-desc">A mistura de posts comemorativos, vídeos caseiros e antes e depois cria poluição visual. Isso dificulta o reconhecimento imediato da marca.</p>
+    </div>
+    <div class="servico-card reveal reveal-delay-1">
+      <div class="servico-num">02</div>
+      <div class="servico-icon"></div>
+      <div class="servico-title">CORES E FONTES</div>
+      <p class="servico-desc">Tons de verde diferentes e fontes variadas passam uma imagem menos profissional do que se espera de uma clínica odontológica.</p>
+    </div>
+    <div class="servico-card reveal reveal-delay-2">
+      <div class="servico-num">03</div>
+      <div class="servico-icon"></div>
+      <div class="servico-title">CONTEÚDO GENÉRICO</div>
+      <p class="servico-desc">Datas comemorativas ocupam espaço no feed, mas raramente educam, criam desejo ou aproximam pacientes realmente interessados.</p>
+    </div>
+    <div class="servico-card reveal reveal-delay-3">
+      <div class="servico-num">04</div>
+      <div class="servico-icon"></div>
+      <div class="servico-title">CAPAS FRACAS</div>
+      <p class="servico-desc">Reels sem capas personalizadas e títulos claros reduzem a curiosidade. O usuário não entende o tema antes de clicar.</p>
+    </div>
+    <div class="servico-card reveal reveal-delay-4">
+      <div class="servico-num">05</div>
+      <div class="servico-icon"></div>
+      <div class="servico-title">TOM INFANTIL</div>
+      <p class="servico-desc">Elementos como personagem de fio dental com rosto destoam de uma comunicação que precisa transmitir maturidade e segurança.</p>
+    </div>
+    <div class="servico-card reveal reveal-delay-5">
+      <div class="servico-num">06</div>
+      <div class="servico-icon"></div>
+      <div class="servico-title">BASTIDORES IMPROVISADOS</div>
+      <p class="servico-desc">Vídeos com iluminação ruim, fundos fracos ou cenas fora do ambiente clínico reduzem a percepção de limpeza, cuidado e autoridade.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ENTREGA -->
+<section class="entrega">
+  <div class="section-label reveal">Como isso prejudica</div>
+  <div class="entrega-grid">
+    <h2 class="reveal">O IMPACTO<br><em>NOS<br>LEADS.</em></h2>
+    <ul class="entrega-list">
+      <li class="reveal">
+        <div class="entrega-bullet"></div>
+        <div class="entrega-text">
+          <strong>Quebra de confiança antes do contato</strong>
+          <span>Quando a identidade visual é irregular, o paciente pode associar a comunicação da clínica a uma possível falta de cuidado técnico.</span>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-1">
+        <div class="entrega-bullet"></div>
+        <div class="entrega-text">
+          <strong>Menos retenção no perfil</strong>
+          <span>Se o feed não organiza a informação, o visitante não entende rapidamente diferenciais, tratamentos, resultados e motivos para agendar.</span>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-2">
+        <div class="entrega-bullet"></div>
+        <div class="entrega-text">
+          <strong>Baixa taxa de visualização nos Reels</strong>
+          <span>Sem capas fortes, títulos objetivos e legendas dinâmicas, o conteúdo perde atenção nos primeiros segundos e não conduz à ação.</span>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-3">
+        <div class="entrega-bullet"></div>
+        <div class="entrega-text">
+          <strong>Leads menos qualificados</strong>
+          <span>Conteúdo genérico atrai curiosos, mas não prepara o paciente para compreender valor, técnica, segurança e investimento.</span>
+        </div>
+      </li>
+      <li class="reveal reveal-delay-4">
+        <div class="entrega-bullet"></div>
+        <div class="entrega-text">
+          <strong>Mais esforço para fechar consultas</strong>
+          <span>Quando o perfil não transmite autoridade suficiente, a equipe precisa compensar no atendimento uma objeção que poderia ter sido resolvida no digital.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- DIFERENCIAL -->
+<section class="diferencial">
+  <div class="dif-bg">≠</div>
+  <div class="section-label reveal">Diagnóstico estratégico</div>
+  <div class="diferencial-inner">
+    <h2 class="reveal">NÃO É<br>APENAS<br>ESTÉ-<br><em>TICA.</em></h2>
+    <div class="dif-points">
+      <div class="dif-point reveal">
+        <div class="dif-arrow">→</div>
+        <div class="dif-content">
+          <strong>Identidade visual e organização do feed</strong>
+          <p>A falta de padronização impede que a Odontologia Vite seja reconhecida com rapidez. Para uma clínica, reconhecimento visual consistente é parte da construção de confiança.</p>
+        </div>
+      </div>
+      <div class="dif-point reveal reveal-delay-1">
+        <div class="dif-arrow">→</div>
+        <div class="dif-content">
+          <strong>Antes e depois com percepção premium</strong>
+          <p>O layout atual parece simples e comum. Para tratamentos de maior valor, o ideal é mostrar fotos de alta qualidade, com humanização e contexto do sorriso, não apenas detalhe da boca.</p>
+        </div>
+      </div>
+      <div class="dif-point reveal reveal-delay-2">
+        <div class="dif-arrow">→</div>
+        <div class="dif-content">
+          <strong>Humanização com ambiente certo</strong>
+          <p>Bastidores são importantes, mas precisam reforçar limpeza, modernidade, acolhimento e domínio técnico. Cenários improvisados derrubam essa percepção.</p>
+        </div>
+      </div>
+      <div class="dif-point reveal reveal-delay-3">
+        <div class="dif-arrow">→</div>
+        <div class="dif-content">
+          <strong>Vídeos precisam funcionar sem som</strong>
+          <p>Muitos usuários assistem ao Instagram sem áudio. Sem legendas dinâmicas e cortes objetivos, a mensagem se perde e o conteúdo deixa de educar o paciente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCORRENCIA -->
+<section class="concorrencia">
+  <div class="section-label reveal">Comparativo regional</div>
+  <div class="concorrencia-inner">
+    <div class="concorrencia-text">
+      <h2 class="reveal">A CLÍNICA<br>PODE ESTAR<br>PERDENDO<br><em>ESPAÇO.</em></h2>
+      <p class="reveal reveal-delay-1">Fizemos uma breve pesquisa com uma possível principal concorrente na região: a Oral Unic. A diferença visual entre os perfis mostra uma percepção importante de mercado.</p>
+      <p class="reveal reveal-delay-2">Eles entenderam que estética também é estratégia. Quando o perfil parece mais organizado, mais profissional e mais fácil de entender, ele atrai pacientes mais qualificados e diminui o esforço necessário para buscá-los.</p>
+      <div class="concorrencia-points reveal reveal-delay-3">
+        <div class="concorrencia-point">Perfil mais completo gera percepção de estrutura</div>
+        <div class="concorrencia-point">Destaques organizados facilitam a decisão do paciente</div>
+        <div class="concorrencia-point">Feed com padrão reduz insegurança antes do contato</div>
+      </div>
+    </div>
+    <div class="profile-compare">
+      <div class="profile-shot reveal reveal-delay-1">
+        <img src="IMG_2111.jpg" alt="Perfil da Oral Unic no Instagram">
+        <div class="profile-caption">
+          <strong>Oral Unic</strong>
+          <span>Referência</span>
+        </div>
+      </div>
+      <div class="profile-shot reveal reveal-delay-2">
+        <img src="IMG_2112.jpg" alt="Perfil da Odontologia Vite no Instagram">
+        <div class="profile-caption">
+          <strong>Odontologia Vite</strong>
+          <span>Atual</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INVESTIMENTO -->
+<section class="investimento">
+  <div class="section-label reveal" style="color: rgba(0,0,0,0.5);">Plano de ação</div>
+  <div class="inv-inner">
+    <div>
+      <h2 class="reveal">REPOSI-<br>CIONAR<br>PARA<br>CONVERTER.</h2>
+      <p class="reveal reveal-delay-1" style="margin-top:28px; font-size:17px; font-weight:300; color:rgba(0,0,0,0.65); line-height:1.75; max-width:420px;">
+        A solução é criar uma presença digital mais limpa, confiável e orientada a decisão. Cada post precisa cumprir uma função: educar, provar, humanizar ou levar o paciente para o próximo passo.
+      </p>
+    </div>
+    <div class="inv-price-block reveal reveal-delay-2">
+      <div class="inv-tag">Estrutura recomendada</div>
+      <div class="inv-price">360°</div>
+      <div class="inv-period">presença digital</div>
+      <div class="inv-divider"></div>
+      <div class="inv-items">
+        <div class="inv-item">Nova direção visual com branco, verde e preto</div>
+        <div class="inv-item">Capas de Reels com títulos claros e atrativos</div>
+        <div class="inv-item">Calendário editorial focado em dúvidas reais de pacientes</div>
+        <div class="inv-item">Antes e depois com padrão mais premium e humanizado</div>
+        <div class="inv-item">Vídeos com legenda, cortes e narrativa de autoridade</div>
+      </div>
+      <a href="#garantia" class="inv-cta">Ver conclusão</a>
+      <p class="inv-note">* A proposta final pode incluir gestão de conteúdo, design, edição, tráfego e página de conversão.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GARANTIA -->
+<section class="garantia" id="garantia">
+  <div class="section-label reveal">Conclusão</div>
+  <div class="garantia-inner">
+    <div class="garantia-badge reveal">
+      <span class="badge-label">VITE<br>DIGITAL</span>
+      <div class="badge-icon">✦</div>
+      <span class="badge-label">MAIS<br>CONFIANÇA</span>
+    </div>
+    <div>
+      <h2 class="garantia-title reveal">O PERFIL PRECISA<br>TRABALHAR A FAVOR<br>DA CLÍNICA.</h2>
+      <p class="garantia-text reveal reveal-delay-1">
+        Os erros identificados no perfil da Odontologia Vite não são apenas questões estéticas; eles criam barreiras psicológicas e práticas que interrompem a jornada do paciente. Na área da saúde, a confiança é o principal ativo, e um perfil digital mal estruturado comunica, de forma subconsciente, uma possível falta de cuidado técnico. Em resumo, a clínica pode gastar energia atraindo visitantes que não se tornam pacientes porque o perfil não retém atenção nem transmite segurança suficiente para o fechamento do serviço.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">NEXT<span>.</span>CO</div>
+  <div class="footer-info">
+    <p>Proposta elaborada para Odontologia Vite</p>
+    <p>Next Co. — Agência de Marketing Digital</p>
+    <p>© 2026 — Todos os direitos reservados</p>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursor-follower');
+  let mouseX = 0, mouseY = 0;
+  let followerX = 0, followerY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    cursor.style.left = mouseX + 'px';
+    cursor.style.top = mouseY + 'px';
+  });
+
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    follower.style.left = followerX + 'px';
+    follower.style.top = followerY + 'px';
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+
+  document.querySelectorAll('a, button, .servico-card, .profile-shot').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(2.5)';
+      follower.style.width = '60px';
+      follower.style.height = '60px';
+      follower.style.opacity = '0.3';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+      follower.style.width = '36px';
+      follower.style.height = '36px';
+      follower.style.opacity = '0.5';
+    });
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
